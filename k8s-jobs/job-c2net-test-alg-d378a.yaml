@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: c2net-test-alg-d378a
+spec:
+  template:
+    spec:
+      containers:
+      - name: c2net-test-alg-d378a
+        image: registry.gitlab.com/c2net/TEST_ALG_D378A:latest
+        imagePullPolicy: Always
+      restartPolicy: Never
+      imagePullSecrets:
+      - name: gitlab-group-secret
