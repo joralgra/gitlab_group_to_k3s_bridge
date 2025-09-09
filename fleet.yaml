@@ -1,0 +1,36 @@
+# Fleet configuration for GitLab registry to K3s deployment
+name: gitlab-c2net-jobs
+namespace: fleet-default
+
+# Targets specify which clusters this should deploy to
+targets:
+- name: "local"
+  clusterSelector:
+    matchLabels:
+      name: "local"
+
+# Helm configuration (if needed)
+helm:
+  # We're not using Helm charts, but keeping this for future use
+  releaseName: c2net-jobs
+
+# Dependencies and constraints
+dependsOn: []
+
+# Kustomize configuration (optional)
+# kustomize:
+#   dir: "./k8s-jobs"
+
+# Deployment configuration
+diff:
+  comparePatches:
+  - apiVersion: batch/v1
+    kind: Job
+    name: "*"
+    operations:
+    - {"op": "remove", "path": "/spec/template/spec/containers/0/resources"}
+
+# Rollout strategy
+rolloutStrategy:
+  maxUnavailable: 1
+  maxSurge: 1

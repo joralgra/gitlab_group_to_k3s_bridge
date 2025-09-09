@@ -55,3 +55,5 @@ node_modules/
 __pycache__/
 *.pyc
 *.pyo
+
+k8s-jobs/*

@@ -1,0 +1,31 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: gitlab-c2net-bridge
+  namespace: fleet-default
+spec:
+  # Repository configuration
+  repo: "https://github.com/joralgra/gitlab_group_to_k3s_bridge.git"
+  branch: "main"
+  
+  # Paths to deploy from
+  paths:
+  - "k8s-jobs/"
+  
+  # Polling interval
+  pollingInterval: "15s"
+  
+  # Target clusters
+  targets:
+  - name: "local"
+    clusterSelector:
+      matchLabels:
+        name: "local"
+  
+  # Force sync
+  forceSyncGeneration: 1
+  
+  # Ignore paths (if any)
+  # ignore:
+  # - "*.md"
+  # - ".gitignore"
